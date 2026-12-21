@@ -1,8 +1,8 @@
 # Dominion
 
 A headless version of the card game Dominion for 2 to 4 players on a LAN.
-`server.py` holds all the rules. `client.py` shows messages and sends choices,
-and will eventually be replaced by a GUI.
+`server.py` holds all the rules. `gui.py` is a basic window for playing, and
+`client.py` is a terminal client for debugging.
 
 Kingdom cards (2nd edition): Cellar, Market, Merchant, Militia, Mine, Moat,
 Remodel, Smithy, Village, Workshop.
@@ -15,7 +15,11 @@ On the host:
 
 On each player's computer (use `localhost` on the host itself):
 
-    uv run client.py 192.168.1.20 --name Nick
+    uv run gui.py 192.168.1.20 --name Nick
+
+Tick the cards you want and press Confirm. Confirm with nothing ticked means
+"none", which ends the action or buy phase. `client.py` takes the same arguments
+and shows the raw messages in a terminal instead.
 
 `ipconfig` shows the host's IP address. Windows may ask to allow Python through
 the firewall the first time. The server uses port 5000, runs one game, then exits.
